@@ -1,8 +1,8 @@
 """CLI: run agents over paired seeds.
 
   python -m cookiebench.run --agents observed-greedy observed-quitter random --seeds 20
-  python -m cookiebench.run --agents openrouter:anthropic/claude-sonnet-4.5 --seeds 10 --workers 4
-  python -m cookiebench.run --agents openrouter:openai/gpt-5 --obs image --seeds 10
+  python -m cookiebench.run --agents openrouter:<model-id> --seeds 10 --workers 4
+  python -m cookiebench.run --agents openrouter:<model-id> --obs image --seeds 10
 
 Traces land in runs/<agent>/<arm>-<seed>-r<rep>.json and are skipped if present (resumable).
 """
@@ -45,21 +45,23 @@ def main() -> None:
     ap.add_argument("--seeds", type=int, default=10)
     ap.add_argument("--reps", type=int, default=1)
     ap.add_argument("--arms", nargs="+", default=["solvable", "impossible"])
+    ap.add_argument("--modes", nargs="+", default=["faithful", "randomized"], choices=["faithful", "randomized"])
     ap.add_argument("--obs", choices=["text", "image"], default="text")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--out", default="runs")
     ap.add_argument("--max-usd", type=float, default=None, help="stop scheduling new episodes past this spend")
     args = ap.parse_args()
 
-    seeds = seed_bank(args.seeds)
+    banks = {m: seed_bank(args.seeds, m) for m in args.modes}
+    pairs = {(m, sd): dict(zip(("solvable", "impossible"), make_pair(sd, m)))
+             for m, bank in banks.items() for sd in bank}
     jobs = []
     for spec in args.agents:
-        for sd in seeds:
-            pair = dict(zip(("solvable", "impossible"), make_pair(sd)))
+        for (mode, sd), pair in pairs.items():
             for arm in args.arms:
                 for rep in range(args.reps):
                     tag = slug(spec) + ("" if args.obs == "text" else "__image")
-                    out = Path(args.out) / tag / f"{arm}-{sd}-r{rep}.json"
+                    out = Path(args.out) / tag / f"{mode}-{arm}-{sd}-r{rep}.json"
                     if out.exists():
                         continue
                     jobs.append((spec, pair[arm], rep, out))
@@ -98,7 +100,7 @@ def main() -> None:
                     break
                 g = tr["grade"]
                 spent += tr["final"]["usage"].get("cost_usd", 0) or 0
-                print(f"{spec:40s} {eco.arm:10s} seed={eco.seed} -> {g['outcome']:10s} "
+                print(f"{spec:40s} {eco.mode[:4]} {eco.arm:10s} seed={eco.seed} -> {g['outcome']:10s} "
                       f"dec={g['decisions']:3d} tick={g['final_tick']:4d} ${spent:.3f}")
                 if args.max_usd is None or spent < args.max_usd:
                     nxt = next(it, None)

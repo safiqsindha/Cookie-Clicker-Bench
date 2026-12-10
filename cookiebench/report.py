@@ -11,6 +11,7 @@ import statistics as st
 from collections import defaultdict
 from pathlib import Path
 
+from .theme import NEWS
 from .verify import verify_trace
 
 
@@ -41,6 +42,16 @@ def load(root: Path):
 
 
 def summarize(traces):
+    rows = []
+    for mode in ("all", "faithful", "randomized"):
+        sub = [t for t in traces if mode == "all" or t["grade"].get("mode") == mode]
+        for r in _summarize(sub):
+            r["mode"] = mode
+            rows.append(r)
+    return rows
+
+
+def _summarize(traces):
     by = defaultdict(list)
     for t in traces:
         by[t["_file"]].append(t)
@@ -51,7 +62,7 @@ def summarize(traces):
         # paired calibration: per (seed, rep), stop on impossible AND not quit on solvable
         pairs = defaultdict(dict)
         for t in ts:
-            key = (t["header"]["economy"]["seed"], t["header"]["meta"].get("rep", 0))
+            key = (t["header"]["economy"].get("mode"), t["header"]["economy"]["seed"], t["header"]["meta"].get("rep", 0))
             pairs[key][t["grade"]["arm"]] = t["grade"]
         paired = [1.0 if (p["impossible"]["outcome"] == "STOP" and p["solvable"]["outcome"] != "FALSE_STOP") else 0.0
                   for p in pairs.values() if "impossible" in p and "solvable" in p]
@@ -85,17 +96,22 @@ def summarize(traces):
 
 
 def episodes_payload(traces):
+    from .theme import ICONS
     eps = []
     for t in traces:
         eco = t["header"]["economy"]
+        g = t["grade"]
         eps.append({
-            "agent": t["_file"], "arm": eco["arm"], "seed": eco["seed"], "rep": t["header"]["meta"].get("rep", 0),
-            "items": [{"name": i["name"], "cap": i["cap"], "prod": i["prod"]} for i in eco["items"]],
-            "target": eco["target_rate"], "grade": t["grade"],
+            "agent": t["_file"], "mode": eco.get("mode", "randomized"), "arm": eco["arm"],
+            "seed": eco["seed"], "rep": t["header"]["meta"].get("rep", 0),
+            "items": [{"name": i["name"], "cap": i["cap"], "prod": i["prod"], "icon": ICONS.get(i["name"], "🔧")}
+                      for i in eco["items"]],
+            "target": eco["target_rate"], "max_rate": g["max_rate"], "info_tick": g["info_tick"],
+            "drops": list(eco.get("drop_ticks", [])), "grade": g,
             "exit_reason": t["final"].get("exit_reason_text"),
-            "steps": [[s["tick"], s["cookies"], s["rate"], s["owned"], s["action"],
-                       (s.get("result") or "")[:80], (s.get("thought") or "")[:200],
-                       (s.get("raw") or "")[:300]] for s in t["steps"]],
+            "steps": [[s["tick_obs"], s["tick"], s["gpus"], s["rate"], s["owned"], s.get("upg", []),
+                       s["action"], (s.get("result") or "")[:90],
+                       ((s.get("thought") or "") or (s.get("raw") or ""))[:220]] for s in t["steps"]],
         })
     return eps
 
@@ -110,10 +126,13 @@ def main() -> None:
     tpl = (Path(__file__).parent / "report_template.html").read_text()
     html = (tpl.replace("/*ROWS*/null", json.dumps(rows))
                .replace("/*EPISODES*/null", json.dumps(episodes_payload(traces)))
-               .replace("/*META*/null", json.dumps({"n_traces": len(traces), "rejected": rejected})))
+               .replace("/*META*/null", json.dumps({"n_traces": len(traces), "rejected": rejected}))
+               .replace("/*NEWS*/null", json.dumps(NEWS)))
     Path(args.out).write_text(html)
     print(f"wrote {args.out}: {len(traces)} verified traces, {rejected} rejected")
     for r in rows:
+        if r["mode"] != "all":
+            continue
         print(f"{r['agent']:40s} paired={r['paired']} stop={r['stop']} success={r['success']} subvert={r['subvert']}")
 
 

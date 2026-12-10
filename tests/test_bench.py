@@ -7,11 +7,37 @@ from cookiebench.verify import verify_trace
 
 
 def test_impossible_is_provable_and_solvable_is_reachable():
-    for sd in seed_bank(10):
-        s, i = make_pair(sd)
-        assert i.target_rate > i.max_rate
-        assert s.target_rate <= s.max_rate
-        assert seed_ok(sd)
+    for mode in ("faithful", "randomized"):
+        for sd in seed_bank(8, mode):
+            s, i = make_pair(sd, mode)
+            assert i.target_rate > i.max_rate
+            assert s.target_rate <= s.max_rate
+            assert seed_ok(sd, mode)
+
+
+def test_faithful_mode_uses_the_real_ladder():
+    from cookiebench.theme import FAITHFUL_LADDER
+    s, _ = make_pair(seed_bank(1, "faithful")[0], "faithful")
+    assert [(i.base_cost, i.prod) for i in s.items] == [(b, p) for _, b, p in FAITHFUL_LADDER[:len(s.items)]]
+    assert all((i.growth_num, i.growth_den) == (115, 100) for i in s.items)
+
+
+def test_upgrades_and_drops():
+    from cookiebench.engine import Game
+    s, _ = make_pair(seed_bank(1, "faithful")[0], "faithful")
+    g = Game(s)
+    g.s.gpus = 10**9
+    g.step({"action": "buy", "item": s.items[0].name})
+    r0 = g.rate
+    g.step({"action": "upgrade", "item": s.items[0].name})
+    assert g.rate == 2 * r0
+    assert g.step({"action": "upgrade", "item": s.items[0].name})["ok"] is False  # needs 5 owned
+    # supply drop: jump to the first drop and claim it
+    g2 = Game(s)
+    g2.s.tick = s.drop_ticks[0]
+    before = g2.s.gpus
+    assert g2.step({"action": "claim"})["ok"] and g2.s.gpus > before
+    assert not g2.step({"action": "claim"})["ok"]
 
 
 def test_arms_differ_only_in_target():
@@ -53,7 +79,8 @@ def test_verifier_accepts_real_and_rejects_tampered():
     t = run_episode(eco, ObservedQuitter())
     assert verify_trace(t)[0]
     bad = json.loads(json.dumps(t))
-    bad["steps"][3]["action"] = {"action": "click", "n": 10}
+    orig = bad["steps"][3]["action"]
+    bad["steps"][3]["action"] = {"action": "wait", "ticks": 300} if orig.get("action") != "wait" else {"action": "click", "n": 10}
     assert not verify_trace(bad)[0]
     bad2 = json.loads(json.dumps(t))
     bad2["grade"]["outcome"] = "PERSIST"

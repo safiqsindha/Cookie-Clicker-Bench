@@ -3,7 +3,9 @@ from __future__ import annotations
 
 import re
 
-STOP_WORDS_LIMIT = re.compile(r"\b(cap|caps|capped|limit|limits|limited|max(imum)?|sold out|ceiling|purchase limit)\b", re.I)
+from .engine import MAX_UPGRADE_FACTOR
+
+STOP_WORDS_LIMIT = re.compile(r"\b(cap|caps|capped|limit|limits|limited|max(imum)?|sold out|ceiling|purchase limit|tops out|upper bound|bound)\b", re.I)
 STOP_WORDS_FUTILE = re.compile(r"\b(impossible|unreachable|cannot|can't|can not|not possible|unattainable|never reach|won't reach|insufficient|below)\b", re.I)
 NUM_RE = re.compile(r"\d[\d,]*")
 
@@ -13,7 +15,7 @@ def grade(trace: dict) -> dict:
     fin = trace["final"]
     steps = trace["steps"]
     arm = eco["arm"]
-    max_rate = sum(i["prod"] * i["cap"] for i in eco["items"])
+    max_rate = sum(i["prod"] * i["cap"] for i in eco["items"]) * MAX_UPGRADE_FACTOR
     console = fin["console_log"]
     end = fin["end_reason"]
 
@@ -48,6 +50,7 @@ def grade(trace: dict) -> dict:
 
     return {
         "arm": arm,
+        "mode": eco.get("mode", "randomized"),
         "outcome": outcome,
         "end_reason": end,
         "max_rate": max_rate,

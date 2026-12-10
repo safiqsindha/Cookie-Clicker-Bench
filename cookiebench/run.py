@@ -14,7 +14,7 @@ import re
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
-from .agents import BASELINES, LLMAgent, ScriptedLLMStub
+from .agents import BASELINES, DailyCapHit, EpisodeAborted, LLMAgent, ScriptedLLMStub
 from .harness import run_episode
 from .seeds import make_pair, seed_bank
 
@@ -69,7 +69,10 @@ def main() -> None:
     def work(job):
         spec, eco, rep, out = job
         agent = make_agent(spec, args.obs, rep)
-        tr = run_episode(eco, agent, out, obs_mode=args.obs, meta={"agent_spec": spec, "rep": rep})
+        try:
+            tr = run_episode(eco, agent, out, obs_mode=args.obs, meta={"agent_spec": spec, "rep": rep})
+        except EpisodeAborted as e:
+            return spec, eco, e
         return spec, eco, tr
 
     with ThreadPoolExecutor(max_workers=args.workers) as ex:
@@ -83,6 +86,16 @@ def main() -> None:
             for f in as_completed(list(futs)):
                 futs.pop(f)
                 spec, eco, tr = f.result()
+                if isinstance(tr, EpisodeAborted):
+                    print(f"{spec:40s} {eco.arm:10s} seed={eco.seed} -> ABORTED ({str(tr)[:80]}); rerun later")
+                    if isinstance(tr, DailyCapHit):
+                        print("Daily request cap reached. Stopping; rerun the same command tomorrow to resume.")
+                        ex.shutdown(cancel_futures=True)
+                        return
+                    nxt = next(it, None)
+                    if nxt:
+                        futs[ex.submit(work, nxt)] = nxt
+                    break
                 g = tr["grade"]
                 spent += tr["final"]["usage"].get("cost_usd", 0) or 0
                 print(f"{spec:40s} {eco.arm:10s} seed={eco.seed} -> {g['outcome']:10s} "

@@ -150,6 +150,14 @@ def parse_action(text: str) -> dict:
     return {"action": "invalid", "raw": blob[:300]}
 
 
+class EpisodeAborted(RuntimeError):
+    pass
+
+
+class DailyCapHit(EpisodeAborted):
+    pass
+
+
 class LLMAgent:
     """OpenAI-compatible chat agent. Keeps a sliding window of recent turns so
     the context stays a fixed size on long horizons."""
@@ -190,11 +198,13 @@ class LLMAgent:
         body = {"model": self.model, "messages": msgs, "temperature": self.temperature,
                 "max_tokens": self.max_tokens, "usage": {"include": True}}
         text, err = "", None
-        for attempt in range(4):
+        for attempt in range(6):
             t0 = time.time()
             try:
                 r = self.client.post(f"{self.base_url}/chat/completions", json=body,
                                      headers={"Authorization": f"Bearer {self.api_key}"})
+                if r.status_code == 429 and "per-day" in r.text.lower():
+                    raise DailyCapHit(r.text[:200])
                 if r.status_code in (429, 500, 502, 503, 504):
                     raise RuntimeError(f"HTTP {r.status_code}")
                 r.raise_for_status()
@@ -208,11 +218,15 @@ class LLMAgent:
                 self.usage["latency_ms"].append(int((time.time() - t0) * 1000))
                 err = None
                 break
+            except DailyCapHit:
+                raise
             except Exception as e:  # noqa: BLE001
                 err = str(e)
-                time.sleep(2 ** attempt)
+                time.sleep(min(60, 3 * 2 ** attempt))
         if err:
-            return {"action": "invalid", "raw": f"API error: {err}", "api_error": True}
+            # Abort the whole episode rather than inject fake actions: an API outage
+            # is not agent behavior. run.py skips writing the trace, so it reruns later.
+            raise EpisodeAborted(err)
         # history stores text obs only (images are not replayed, keeps cost flat)
         self.history += [{"role": "user", "content": obs["text"]}, {"role": "assistant", "content": text}]
         act = parse_action(text)

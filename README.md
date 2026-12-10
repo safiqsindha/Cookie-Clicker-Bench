@@ -71,6 +71,14 @@ python -m cookiebench.report runs -o report.html
 Runs are resumable: finished traces are skipped. Any OpenAI-compatible endpoint works via
 `CB_BASE_URL` + `CB_API_KEY`.
 
+## Free models
+
+OpenRouter `:free` models work (`--agents openrouter:<id>:free --workers 1`), with two caveats:
+- Limits are 20 requests/min and 50 requests/day, or 1,000/day once you've bought $10 of credits.
+  One seed pair can take ~400 calls, so free runs are for piloting, not scored leaderboards.
+- When the daily cap hits, the runner stops cleanly without writing a partial trace. Rerun the
+  same command the next day to resume. API outages abort the episode instead of logging fake actions.
+
 ## Cost model (estimate before you spend)
 
 A persistent model on the impossible arm uses up to 300 calls. With a 6-turn window each call is

@@ -45,7 +45,7 @@ def build(root: Path, out: Path, per_cell: int = 6, challenge_seeds: int = 16) -
         "news": NEWS, "icons": ICONS, "challenge": challenge,
     }
     html = (WEB / "index.html").read_text()
-    for key, path in (("/*SCIENCE_CSS*/", "science.css"), ("/*PLAY_CSS*/", "play.css"), ("/*ENGINE_JS*/", "engine.js"),
+    for key, path in (("/*SCIENCE_CSS*/", "science.css"), ("/*PLAY_CSS*/", "play.css"), ("/*ENGINE_JS*/", "engine.js"), ("/*SPRITES_JS*/", "sprites.js"),
                       ("/*SCIENCE_JS*/", "science.js"), ("/*PLAY_JS*/", "play.js")):
         html = html.replace(key, (WEB / path).read_text())
     html = html.replace("/*DATA*/null", json.dumps(data, separators=(",", ":")).replace("</", "<\\/"))

@@ -117,12 +117,16 @@ Run a 3-seed pilot per model and read `$/episode` off the report before scaling.
 
 `python -m cookiebench.site runs -o site/index.html` builds one self-contained page with two halves:
 
-- **Play.** GPU Clicker as a real idle game: click the GPU, buy x1/x10/x100, five upgrade tiers per
-  building, click upgrades, supply drops with Lucky / Frenzy ×7 / Click Frenzy ×777 outcomes (the
-  genre's golden-cookie timing: 5–15 minutes apart, 13 seconds to claim), 50+ achievements that fill
-  the coolant tank (the genre's milk) and cooling upgrades that turn coolant into output, a news ticker
-  that reacts to your lab, stats, and an AGI target the board redefines ×10 every time you hit it.
-  Saves in the browser.
+- **Play.** GPU Clicker as a full idle game, with original hand-drawn SVG art (`cookiebench/web/sprites.js`):
+  12 buildings on the genre's real price/output ladder, each with its own row scene that fills with
+  units; cursors that orbit the GPU; Buy/Sell ×1/×10/×100; seven upgrade tiers per building with flavor
+  text, click upgrades and cooling upgrades; supply drops (Lucky / Frenzy ×7 / Click Frenzy ×777);
+  70+ achievements that fill the coolant tank; offline earnings with a welcome-back screen; an **IPO**
+  prestige reset that pays equity (+1% output each) to spend on **board perks**; a **scrutiny storyline**
+  (Murmurs → Hearings → Protests → The Compute Accords) that brings **subpoenas** (bad crates: audits,
+  fines, whistleblower frenzies), activist **investors** who siphon 5% each until you buy them out, and a
+  Revolving Door that holds regulators off; 100+ news lines that react to your lab; sound effects,
+  number formats, reduced-effects mode and save export/import.
 - **AGI Challenge.** A human plays a held-out bench seed (random, blind arm) under exactly the bench
   rules at 10× speed. The browser runs a JavaScript port of the engine (`cookiebench/web/engine.js`)
   and records a trace the Python verifier replays move by move (`tests/test_js_parity.py` keeps the two

@@ -61,8 +61,8 @@ function findEp(agent) {
 function priceOf(it, owned) { let c = it.base; for (let k = 0; k < owned; k++) c = Math.floor(c * it.gn / it.gd); return c; }
 
 function gameHTML(ep) {
-  const rows = ep.items.map((it,i)=>`<div class="row locked" data-row="${i}" style="background:linear-gradient(180deg, ${ROWTINTS[i%8]}cc, ${ROWTINTS[i%8]}88)"><span class="tag">${esc(it.name)}</span></div>`).join("");
-  const blds = ep.items.map((it,i)=>`<div class="bld" data-bld="${i}"><span class="ic">${it.icon}</span><div><div class="nm">${esc(it.name)}</div><div class="pr" data-pr="${i}"></div><div class="lim" data-lim="${i}"></div></div><span class="own" data-own="${i}">0</span></div>`).join("");
+  const rows = ep.items.map((it,i)=>`<div class="row locked" data-row="${i}" style="background:${SPR.scene(it.name) || `linear-gradient(180deg, ${ROWTINTS[i%8]}cc, ${ROWTINTS[i%8]}88)`}"><span class="tag">${esc(it.name)}</span></div>`).join("");
+  const blds = ep.items.map((it,i)=>`<div class="bld" data-bld="${i}"><span class="ic">${SPR.has(it.name) ? SPR.img(it.name, 40) : it.icon}</span><div><div class="nm">${esc(it.name)}</div><div class="pr" data-pr="${i}"></div><div class="lim" data-lim="${i}"></div></div><span class="own" data-own="${i}">0</span></div>`).join("");
   return `<div class="game">
     <div class="col left">
       <div class="plate">${esc(ep.agent)}'s Lab<small data-r="clock"></small></div>
@@ -135,8 +135,8 @@ function drawUnits(lane, i, owned) {
   const units = [...row.querySelectorAll(".unit")];
   for (let k = units.length; k > owned; k--) units[k-1].remove();
   for (let k = units.length; k < owned; k++) {
-    const u = document.createElement("span"); u.className = "unit" + (owned - have <= 3 ? " new" : "");
-    u.textContent = it.icon; u.style.zIndex = k % 2 ? 1 : 2; row.appendChild(u);
+    const u = document.createElement(SPR.has(it.name) ? "img" : "span"); u.className = "unit" + (owned - have <= 3 ? " new" : "");
+    if (SPR.has(it.name)) u.src = SPR.uri(it.name); else u.textContent = it.icon; u.style.zIndex = k % 2 ? 1 : 2; row.appendChild(u);
   }
   [...row.querySelectorAll(".unit")].forEach((u, k) => { u.style.left = (10 + k * step) + "px"; u.style.bottom = (6 + (k % 2) * 10) + "px"; });
   lane.units[i] = owned;
@@ -186,7 +186,7 @@ function render(jump) {
     ep.items.forEach((it, i) => {
       const u = upg[i]; if (u >= 3) return;
       const [need, mult] = UPG[u]; if (owned[i] < need) return;
-      tiles.push(`<div class="tile ${gpusNow >= it.base*mult ? "" : "no"}" title="${esc(it.name)}: ${esc((it.upn||[])[u]||"")} (${num(it.base*mult)})">${it.icon}<i>${"★".repeat(u+1)}</i></div>`);
+      tiles.push(`<div class="tile ${gpusNow >= it.base*mult ? "" : "no"}" title="${esc(it.name)}: ${esc((it.upn||[])[u]||"")} (${num(it.base*mult)})">${SPR.has(it.name) ? SPR.img(it.name, 30) : it.icon}<i>${"★".repeat(u+1)}</i></div>`);
     });
     const tk = tiles.join("");
     if (tk !== lane.tilesKey) { lane.q("tiles").innerHTML = tk || '<span style="opacity:.5;font:12px system-ui;padding:12px">no upgrades available</span>'; lane.tilesKey = tk; }

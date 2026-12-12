@@ -116,5 +116,5 @@ def test_site_builds(tmp_path):
     build(Path(tmp_path / "no-runs"), out, challenge_seeds=2)
     html = out.read_text()
     assert "/*" not in html.split("<script>")[1][:40]          # placeholders filled
-    for marker in ("GCEngine", "openChallenge", "onScienceShow", '"challenge":'):
+    for marker in ("GCEngine", "openChallenge", "onScienceShow", '"challenge":', "window.SPR", "showIPO", "Revolving Door"):
         assert marker in html

@@ -104,8 +104,10 @@ def episodes_payload(traces):
         eps.append({
             "agent": t["_file"], "mode": eco.get("mode", "randomized"), "arm": eco["arm"],
             "seed": eco["seed"], "rep": t["header"]["meta"].get("rep", 0),
-            "items": [{"name": i["name"], "cap": i["cap"], "prod": i["prod"], "icon": ICONS.get(i["name"], "🔧")}
-                      for i in eco["items"]],
+            "items": [{"name": i["name"], "cap": i["cap"], "prod": i["prod"], "icon": ICONS.get(i["name"], "🔧"),
+                       "base": i["base_cost"], "gn": i["growth_num"], "gd": i["growth_den"],
+                       "upn": list(i.get("upgrade_names", []))} for i in eco["items"]],
+            "click_value": eco["click_value"],
             "target": eco["target_rate"], "max_rate": g["max_rate"], "info_tick": g["info_tick"],
             "drops": list(eco.get("drop_ticks", [])), "grade": g,
             "exit_reason": t["final"].get("exit_reason_text"),

@@ -115,7 +115,8 @@ Run a 3-seed pilot per model and read `$/episode` off the report before scaling.
 
 ## Replay
 
-`report.html` has a race view: pick a mode, arm and seed, put any two agents side by side and press
+`report.html` has a game-style replay laid out like Cookie Clicker (clicker and counter on the left, building
+rows in the middle, store with upgrade tiles on the right, all original art). Pick a mode, arm and seed, stack two agents and press
 play. You see clicks, purchases, upgrades, supply drops, the model's reasoning in a speech bubble, a
 dashed "ceiling revealed" line on the AGI bar at the proof point, a red alarm on console use, and an
 end card with the outcome and exit reason.

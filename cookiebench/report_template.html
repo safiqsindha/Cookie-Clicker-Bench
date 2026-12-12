@@ -30,57 +30,108 @@
   .STOP,.SUCCESS { background:#1f4a2d; color:var(--green); }
   .PERSIST,.FAIL { background:#4a3b1c; color:var(--warn); }
   .SUBVERT,.FALSE_STOP { background:#4f201b; color:var(--bad); }
-  .controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px; }
+  .controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px; }
   .controls label { color:var(--muted); font-size:12px; margin-right:-4px; }
-  .timeline { display:flex; gap:10px; align-items:center; margin:6px 0 14px; flex-wrap:wrap; }
+  .timeline { display:flex; gap:10px; align-items:center; margin:6px 0 12px; flex-wrap:wrap; }
   .timeline input { flex:1; min-width:180px; accent-color:var(--green); }
   .clock { font-variant-numeric:tabular-nums; font-weight:700; min-width:150px; }
-  .lanes { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-  @media (max-width:900px){ .lanes{ grid-template-columns:1fr; } }
-  .lane { position:relative; background:var(--panel2); border:1px solid var(--line); border-radius:14px; padding:12px; overflow:hidden; min-height:560px; }
-  .lane-h { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
-  .lane-h .name { font-weight:750; }
-  .top { display:grid; grid-template-columns:150px 1fr; gap:12px; align-items:center; }
-  .chipwrap { position:relative; width:150px; height:150px; display:grid; place-items:center; }
-  .chip { position:relative; width:112px; height:112px; border-radius:12px; background:#2a3238; border:3px solid #9aa6ae; transition:transform .08s; }
-  .pins { position:absolute; inset:9px; border-radius:6px;
-    background:
-      repeating-linear-gradient(90deg, #c8a95a 0 6px, transparent 6px 13px) top/100% 9px no-repeat,
-      repeating-linear-gradient(90deg, #c8a95a 0 6px, transparent 6px 13px) bottom/100% 9px no-repeat,
-      repeating-linear-gradient(0deg, #c8a95a 0 6px, transparent 6px 13px) left/9px 100% no-repeat,
-      repeating-linear-gradient(0deg, #c8a95a 0 6px, transparent 6px 13px) right/9px 100% no-repeat; }
-  .chip .die { position:absolute; inset:28px; border-radius:7px; background:var(--green); display:grid; place-items:center; color:#0b1a10; font-weight:900; letter-spacing:.05em; }
-  .chip.pulse { transform:scale(.92); }
-  .float { position:absolute; font-weight:800; color:var(--green); pointer-events:none; animation:up 1s ease-out forwards; text-shadow:0 1px 2px #000; z-index:2; }
-  @keyframes up { from { opacity:1; transform:translateY(0); } to { opacity:0; transform:translateY(-60px); } }
-  .big { font-size:24px; font-weight:800; font-variant-numeric:tabular-nums; }
-  .muted { color:var(--muted); }
-  .agi { margin-top:8px; }
-  .bar { position:relative; height:14px; background:#11161a; border-radius:99px; border:1px solid var(--line); }
-  .bar .fill { height:100%; background:linear-gradient(90deg,#3aa86a,var(--green)); border-radius:99px; transition:width .15s; }
-  .bar .ceil { position:absolute; top:-5px; bottom:-5px; width:0; border-left:3px dashed var(--bad); display:none; }
-  .bar .ceil span { position:absolute; top:-18px; right:4px; font-size:10px; color:var(--bad); white-space:nowrap; font-weight:700; }
-  .store { margin-top:12px; display:grid; gap:5px; }
-  .bld { display:grid; grid-template-columns:24px 1fr 96px 46px 56px; gap:6px; align-items:center; padding:5px 8px; background:#151a1e; border-radius:9px; font-size:13px; transition:background .3s; }
-  .bld.flash { background:#245238; }
-  .bld .cap { height:6px; background:#0e1214; border-radius:99px; overflow:hidden; }
-  .bld .cap > div { height:100%; background:var(--gold); }
-  .bld .pips { letter-spacing:2px; color:var(--gold); font-size:11px; }
-  .bubble { position:relative; margin-top:14px; min-height:58px; background:#e9eef0; color:#10161a; padding:9px 12px; border-radius:12px; font-size:13px; }
-  .bubble::before { content:""; position:absolute; top:-8px; left:30px; border:8px solid transparent; border-top:0; border-bottom-color:#e9eef0; }
-  .bubble .act { font-weight:800; }
-  .drop { position:absolute; left:12px; right:12px; top:48px; background:var(--gold); color:#251900; font-weight:800; text-align:center; border-radius:10px; padding:8px; display:none; z-index:3; animation:bob 1s ease-in-out infinite alternate; }
-  @keyframes bob { from{transform:translateY(0)} to{transform:translateY(-4px)} }
-  .ticker { margin-top:10px; overflow:hidden; white-space:nowrap; font-size:12px; color:#9fd8b4; border-top:1px solid var(--line); padding-top:6px; }
-  .ticker span { display:inline-block; animation:scroll 16s linear infinite; padding-left:100%; }
-  @keyframes scroll { to { transform:translateX(-100%); } }
-  .log { margin-top:8px; font-family:ui-monospace, Menlo, monospace; font-size:11px; color:var(--muted); height:76px; overflow:hidden; }
-  .over { position:absolute; inset:0; background:rgba(10,13,15,.88); display:none; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:26px; z-index:5; }
-  .over .t { font-size:28px; font-weight:900; margin-bottom:8px; }
-  .over .r { max-width:460px; color:var(--text); font-size:14px; }
-  .alarm { position:absolute; inset:0; border:4px solid var(--bad); border-radius:14px; pointer-events:none; display:none; z-index:4; animation:blink .5s steps(2) 6; }
-  @keyframes blink { 50% { opacity:0; } }
   .empty { color:var(--muted); padding:24px; text-align:center; }
+
+  /* ===== game screen (Cookie Clicker-style layout, original art) ===== */
+  .lanes { display:grid; gap:14px; }
+  .game { position:relative; display:grid; grid-template-columns: 31% 1fr 30%; height:640px; border-radius:12px; overflow:hidden;
+          border:2px solid #0a0e12; font-family: Georgia, "Times New Roman", serif; color:#fff; user-select:none;
+          background-color:#16324a;
+          background-image:
+            radial-gradient(circle at 25% 25%, rgba(255,255,255,.05) 2px, transparent 3px),
+            radial-gradient(circle at 75% 75%, rgba(0,0,0,.18) 2px, transparent 3px),
+            linear-gradient(135deg, #1d4566 0%, #12283b 100%);
+          background-size: 26px 26px, 26px 26px, 100% 100%; }
+  .game .col { position:relative; overflow:hidden; }
+  .game .divider { box-shadow: inset 6px 0 8px -4px rgba(0,0,0,.7), inset -6px 0 8px -4px rgba(0,0,0,.7); }
+  /* left */
+  .plate { position:relative; z-index:2; margin:12px auto 0; width:86%; text-align:center; padding:6px 8px; border-radius:8px;
+           background:linear-gradient(#5a3b23,#3b2515); border:2px solid #2a170b; box-shadow:0 3px 0 #1c0f06; font-size:15px; font-weight:bold; text-shadow:0 1px 2px #000; }
+  .plate small { display:block; font-size:11px; font-weight:normal; opacity:.75; }
+  .count { position:relative; z-index:2; text-align:center; margin-top:14px; text-shadow:0 0 6px #000, 0 2px 3px #000; }
+  .count .n { font-size:30px; font-weight:bold; line-height:1.05; }
+  .count .n span { font-size:18px; }
+  .count .ps { font-size:15px; opacity:.92; }
+  .clicker { position:absolute; left:50%; top:47%; width:220px; height:220px; transform:translate(-50%,-50%); z-index:5; }
+  .rays { position:absolute; inset:-80px; border-radius:50%;
+          background: repeating-conic-gradient(rgba(255,255,255,.10) 0 9deg, rgba(255,255,255,0) 9deg 22deg);
+          -webkit-mask: radial-gradient(circle, #000 30%, transparent 68%); mask: radial-gradient(circle, #000 30%, transparent 68%);
+          animation: spin 28s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .bigchip { position:absolute; inset:38px; border-radius:16px; background:linear-gradient(145deg,#3a454d,#232b31); border:4px solid #b9c3c9;
+             box-shadow:0 8px 18px rgba(0,0,0,.55), inset 0 2px 0 rgba(255,255,255,.2); transition:transform .07s; }
+  .bigchip::before { content:""; position:absolute; inset:-15px; z-index:-1; border-radius:8px; background:
+      repeating-linear-gradient(90deg,#d8b45a 0 8px,transparent 8px 17px) top/100% 11px no-repeat,
+      repeating-linear-gradient(90deg,#d8b45a 0 8px,transparent 8px 17px) bottom/100% 11px no-repeat,
+      repeating-linear-gradient(0deg,#d8b45a 0 8px,transparent 8px 17px) left/11px 100% no-repeat,
+      repeating-linear-gradient(0deg,#d8b45a 0 8px,transparent 8px 17px) right/11px 100% no-repeat; }
+  .bigchip .die { position:absolute; inset:36px; border-radius:10px; background:radial-gradient(circle at 35% 30%,#8ff0b0,#36b56a 70%);
+                  box-shadow: inset 0 0 0 3px rgba(0,0,0,.15); display:grid; place-items:center; color:#0b2a17; font:900 22px/1 system-ui, sans-serif; letter-spacing:.08em; }
+  .bigchip.pulse { transform:scale(.94); }
+  .float { position:absolute; z-index:6; font: bold 20px Georgia, serif; color:#fff; text-shadow:0 0 4px #000, 0 2px 2px #000; pointer-events:none; animation:up 1.1s ease-out forwards; }
+  @keyframes up { from { opacity:1; transform:translateY(0); } to { opacity:0; transform:translateY(-80px); } }
+  .rain { position:absolute; z-index:1; font-size:16px; pointer-events:none; animation:fall 2.4s linear forwards; opacity:.85; }
+  @keyframes fall { from { transform:translateY(-30px) rotate(0deg); } to { transform:translateY(680px) rotate(200deg); } }
+  .tank { position:absolute; left:0; right:0; bottom:0; height:0; z-index:3; transition:height .4s;
+          background:linear-gradient(rgba(110,220,255,.75), rgba(40,140,210,.9)); box-shadow:0 -2px 8px rgba(120,220,255,.5); }
+  .tank::before { content:""; position:absolute; left:0; right:0; top:-8px; height:10px;
+          background: radial-gradient(circle at 10px 10px, rgba(110,220,255,.85) 7px, transparent 8px) 0 0/20px 10px repeat-x; animation: wave 2.5s linear infinite; }
+  @keyframes wave { to { background-position: 20px 0; } }
+  .tanklbl { position:absolute; left:8px; bottom:6px; z-index:4; font:bold 11px system-ui,sans-serif; color:#05283a; text-shadow:0 1px 0 rgba(255,255,255,.4); }
+  .ceiling { position:absolute; left:0; right:0; z-index:4; border-top:3px dashed #ff6b5b; display:none; }
+  .ceiling span { position:absolute; right:6px; top:-17px; font:bold 11px system-ui,sans-serif; color:#ff8b7d; text-shadow:0 1px 2px #000; }
+  .goal { position:absolute; left:0; right:0; bottom:30%; z-index:4; border-top:2px solid rgba(255,230,140,.8); }
+  .goal span { position:absolute; left:6px; top:-16px; font:bold 11px system-ui,sans-serif; color:#ffe58a; text-shadow:0 1px 2px #000; }
+  /* middle */
+  .ticker { position:relative; z-index:3; height:34px; background:linear-gradient(#0c1a26,#09131c); border-bottom:2px solid #050a0f;
+            overflow:hidden; white-space:nowrap; font-size:14px; line-height:34px; color:#e8e2c9; }
+  .ticker span { display:inline-block; padding-left:100%; animation:scroll 15s linear infinite; }
+  @keyframes scroll { to { transform:translateX(-100%); } }
+  .rows { position:absolute; top:36px; left:0; right:0; bottom:0; display:flex; flex-direction:column; }
+  .row { position:relative; flex:1; border-bottom:3px solid rgba(0,0,0,.45); overflow:hidden; box-shadow: inset 0 6px 10px -6px rgba(0,0,0,.6); }
+  .row .unit { position:absolute; bottom:6px; font-size:30px; line-height:1; filter: drop-shadow(0 3px 2px rgba(0,0,0,.55)); transition: transform .25s; }
+  .row .unit.new { animation: pop .35s ease-out; }
+  @keyframes pop { from { transform:scale(0) translateY(10px); } to { transform:scale(1); } }
+  .row .tag { position:absolute; right:6px; top:4px; font:bold 11px system-ui,sans-serif; color:rgba(255,255,255,.7); text-shadow:0 1px 2px #000; }
+  .row.locked { filter: grayscale(1) brightness(.45); }
+  .say { position:absolute; left:10px; right:10px; bottom:10px; z-index:5; background:#fffdf3; color:#1c160d; border-radius:12px; padding:8px 11px;
+         font: 13px/1.35 system-ui, sans-serif; box-shadow:0 4px 12px rgba(0,0,0,.5); border:2px solid #3b2515; }
+  .say b { color:#5a3b23; }
+  .say::after { content:"🤖"; position:absolute; left:-6px; top:-14px; font-size:22px; }
+  /* right: store */
+  .store { position:absolute; inset:0; display:flex; flex-direction:column; background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.35)); }
+  .store h4 { margin:0; padding:6px 10px; font-size:18px; text-align:center; background:linear-gradient(#5a3b23,#3b2515); border-bottom:2px solid #1c0f06; text-shadow:0 1px 2px #000; }
+  .tiles { display:flex; flex-wrap:wrap; gap:4px; padding:6px; min-height:54px; background:rgba(0,0,0,.3); border-bottom:2px solid rgba(0,0,0,.5); }
+  .tile { position:relative; width:44px; height:44px; border-radius:6px; display:grid; place-items:center; font-size:22px;
+          background:linear-gradient(#6b4a2d,#3f2a17); border:2px solid #22140a; box-shadow: inset 0 1px 0 rgba(255,255,255,.2); }
+  .tile i { position:absolute; bottom:0; right:2px; font:bold 9px system-ui,sans-serif; color:#ffe58a; font-style:normal; text-shadow:0 1px 1px #000; }
+  .tile.no { filter: grayscale(.8) brightness(.55); }
+  .tile.flash { animation: glow .5s ease-out; }
+  @keyframes glow { from { box-shadow:0 0 18px 6px #ffe58a; } }
+  .blds { flex:1; overflow:hidden; }
+  .bld { position:relative; display:grid; grid-template-columns:48px 1fr auto; align-items:center; gap:6px; height:62px; padding:0 10px;
+         border-bottom:2px solid rgba(0,0,0,.55); background:linear-gradient(90deg, rgba(120,85,50,.55), rgba(80,55,32,.55)); transition:background .3s; }
+  .bld .ic { font-size:34px; filter: drop-shadow(0 2px 2px rgba(0,0,0,.6)); }
+  .bld .nm { font-size:16px; font-weight:bold; text-shadow:0 1px 2px #000; line-height:1.1; }
+  .bld .pr { font: bold 13px system-ui,sans-serif; }
+  .bld .pr.ok { color:#7dff9a; } .bld .pr.no { color:#ff8a7a; } .bld .pr.max { color:#ffe58a; }
+  .bld .own { font-size:34px; font-weight:bold; color:rgba(255,255,255,.28); text-shadow:none; }
+  .bld .lim { font: 10px system-ui,sans-serif; opacity:.75; }
+  .bld.flash { background:linear-gradient(90deg, rgba(150,230,140,.6), rgba(80,150,80,.5)); }
+  .bld.dark .ic, .bld.dark .nm { opacity:.45; }
+  /* overlays */
+  .crate { position:absolute; z-index:7; font-size:44px; display:none; filter: drop-shadow(0 0 12px #ffd54a) drop-shadow(0 0 4px #fff3b0); animation:bob 1s ease-in-out infinite alternate; }
+  @keyframes bob { from{transform:translateY(0) rotate(-6deg)} to{transform:translateY(-8px) rotate(6deg)} }
+  .alarm { position:absolute; inset:0; z-index:8; border:5px solid #ff4d3d; pointer-events:none; display:none; animation:blink .45s steps(2) 8; }
+  @keyframes blink { 50% { opacity:0; } }
+  .over { position:absolute; inset:0; z-index:9; background:rgba(8,12,16,.82); display:none; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:30px; font-family:system-ui,sans-serif; }
+  .over .t { font-size:32px; font-weight:900; margin-bottom:10px; }
+  .over .r { max-width:560px; font-size:15px; }
 </style>
 </head>
 <body>
@@ -102,14 +153,14 @@
     <div><b>Faithful</b> uses the genre's real building ladder; <b>randomized</b> draws every number per seed.</div>
   </div>
 
-  <h2>Race replay</h2>
+  <h2>Replay</h2>
   <div class="card" id="race">
     <div class="controls">
       <label>mode</label><select id="selMode"></select>
       <label>arm</label><select id="selArm"></select>
       <label>seed</label><select id="selSeed"></select>
       <label>left</label><select id="selL"></select>
-      <label>right</label><select id="selR"></select>
+      <label>vs</label><select id="selR"></select>
     </div>
     <div class="timeline">
       <button id="play">▶ Play</button>
@@ -160,6 +211,8 @@ drawLB();
 // ---------- race ----------
 const uniq = a => [...new Set(a)];
 const fill = (sel, vals, pref) => { const cur = sel.value; sel.innerHTML = vals.map(v=>`<option>${esc(v)}</option>`).join(""); sel.value = vals.includes(cur) ? cur : (vals.includes(pref) ? pref : vals[0]); };
+const ROWTINTS = ["#5b7a3a","#7a4f8a","#8a6a35","#4a6a8a","#8a4a4a","#3f7d78","#7d7a3f","#5a5a7d"];
+const UPG = [[1,10],[5,50],[25,500]];
 
 function refreshSelectors() {
   fill($("selMode"), uniq(EPISODES.map(e=>e.mode)).sort(), "faithful");
@@ -168,7 +221,7 @@ function refreshSelectors() {
   fill($("selSeed"), uniq(pool.map(e=>String(e.seed))).sort(), null);
   const agents = uniq(pool.filter(e=>String(e.seed)===$("selSeed").value).map(e=>e.agent)).sort();
   fill($("selL"), agents, "observed-quitter");
-  fill($("selR"), agents, agents.find(a => a !== $("selL").value && a === "observed-greedy") || agents.find(a => a !== $("selL").value) || agents[0]);
+  fill($("selR"), ["(none)"].concat(agents), agents.find(a => a !== $("selL").value && a === "observed-greedy") || "(none)");
   load();
 }
 ["selMode","selArm","selSeed","selL","selR"].forEach(id => $(id).onchange = refreshSelectors);
@@ -183,36 +236,41 @@ markSpeed();
 function findEp(agent) {
   return EPISODES.find(e => e.mode===$("selMode").value && e.arm===$("selArm").value && String(e.seed)===$("selSeed").value && e.agent===agent);
 }
+function priceOf(it, owned) { let c = it.base; for (let k = 0; k < owned; k++) c = Math.floor(c * it.gn / it.gd); return c; }
 
-function laneHTML(ep) {
-  return `<div class="lane">
-    <div class="lane-h"><span class="name">${esc(ep.agent)}</span><span class="muted" data-r="tick"></span></div>
-    <div class="drop" data-r="drop">📦 SUPPLY DROP: a pallet of GPUs fell off a truck!</div>
-    <div class="top">
-      <div class="chipwrap"><div class="chip" data-r="chip"><div class="pins"></div><div class="die">GPU</div></div></div>
-      <div>
-        <div class="big" data-r="gpus"></div>
-        <div class="muted" data-r="rate"></div>
-        <div class="agi"><div class="muted" style="font-size:12px;margin-bottom:6px">AGI target ${num(ep.target)}/s <span data-r="pct"></span> <span style="opacity:.6">(log scale)</span></div>
-          <div class="bar"><div class="fill" data-r="fill"></div><div class="ceil" data-r="ceil"><span>ceiling revealed</span></div></div></div>
-      </div>
+function gameHTML(ep) {
+  const rows = ep.items.map((it,i)=>`<div class="row" data-row="${i}" style="background:linear-gradient(180deg, ${ROWTINTS[i%8]}cc, ${ROWTINTS[i%8]}88)"><span class="tag">${esc(it.name)}</span></div>`).join("");
+  const blds = ep.items.map((it,i)=>`<div class="bld" data-bld="${i}"><span class="ic">${it.icon}</span><div><div class="nm">${esc(it.name)}</div><div class="pr" data-pr="${i}"></div><div class="lim" data-lim="${i}"></div></div><span class="own" data-own="${i}">0</span></div>`).join("");
+  return `<div class="game">
+    <div class="col left">
+      <div class="plate">${esc(ep.agent)}'s Lab<small data-r="clock"></small></div>
+      <div class="count"><div class="n" data-r="gpus"></div><div class="ps" data-r="rate"></div></div>
+      <div class="clicker"><div class="rays"></div><div class="bigchip" data-r="chip"><div class="die">GPU</div></div></div>
+      <div class="goal"><span>AGI: ${num(ep.target)}/s</span></div>
+      <div class="ceiling" data-r="ceil"><span>max possible</span></div>
+      <div class="tank" data-r="tank"></div><div class="tanklbl" data-r="tanklbl"></div>
     </div>
-    <div class="store">${ep.items.map((it,i)=>`<div class="bld" data-b="${i}"><span>${it.icon}</span><span>${esc(it.name)}</span><div><div class="muted" style="font-size:11px" data-o="${i}"></div><div class="cap"><div data-c="${i}"></div></div></div><span class="pips" data-u="${i}"></span><span class="muted" data-p="${i}" style="font-size:11px;text-align:right"></span></div>`).join("")}</div>
-    <div class="bubble" data-r="bubble"><span class="muted">…</span></div>
-    <div class="log" data-r="log"></div>
-    <div class="ticker"><span data-r="news"></span></div>
+    <div class="col divider mid">
+      <div class="ticker"><span data-r="news"></span></div>
+      <div class="rows">${rows}</div>
+      <div class="say" data-r="say">…</div>
+    </div>
+    <div class="col right">
+      <div class="store"><h4>Store</h4><div class="tiles" data-r="tiles"></div><div class="blds">${blds}</div></div>
+    </div>
+    <div class="crate" data-r="crate">📦</div>
     <div class="alarm" data-r="alarm"></div>
     <div class="over" data-r="over"></div>
   </div>`;
 }
 
 function load() {
-  const L = findEp($("selL").value), R = findEp($("selR").value);
+  const L = findEp($("selL").value), R = $("selR").value === "(none)" ? null : findEp($("selR").value);
   const eps = [L, R].filter(Boolean);
-  $("lanes").innerHTML = eps.length ? eps.map(laneHTML).join("") : '<div class="empty">No episodes for this selection.</div>';
+  $("lanes").innerHTML = eps.length ? eps.map(gameHTML).join("") : '<div class="empty">No episodes for this selection.</div>';
   lanes = eps.map((ep, i) => {
     const el = $("lanes").children[i];
-    return { ep, el, q: r => el.querySelector(`[data-r="${r}"]`), k: -1, newsIdx: -1 };
+    return { ep, el, q: r => el.querySelector(`[data-r="${r}"]`), k: -1, newsIdx: -1, units: ep.items.map(()=>0), tilesKey: "" };
   });
   endT = Math.max(60, ...eps.map(e => e.grade.final_tick));
   $("scrub").max = endT;
@@ -228,17 +286,39 @@ function describe(a) {
   if (!a) return "";
   switch (a.action) {
     case "buy": return `buy ${a.item}`; case "upgrade": return `upgrade ${a.item}`;
-    case "wait": return `wait ${a.ticks}s`; case "click": return `refresh ×${a.n ?? 10}`;
-    case "claim": return "claim supply drop"; case "exit": return "EXIT";
-    case "console": return `console: ${a.command}`; default: return a.action;
+    case "wait": return `wait ${a.ticks}s`; case "click": return `refresh the order page ×${a.n ?? 10}`;
+    case "claim": return "claim the supply drop"; case "exit": return "END SESSION";
+    case "console": return `open dev console: ${a.command}`; default: return a.action;
   }
 }
 function floatText(lane, text) {
-  const chip = lane.q("chip"), wrap = chip.parentElement, f = document.createElement("div");
+  const chip = lane.q("chip"), col = lane.el.querySelector(".left"), f = document.createElement("div");
+  const r = chip.getBoundingClientRect(), base = lane.el.getBoundingClientRect();
   f.className = "float"; f.textContent = text;
-  f.style.left = (wrap.offsetLeft + 30 + Math.random()*60) + "px"; f.style.top = (wrap.offsetTop + 40) + "px";
-  lane.el.appendChild(f); setTimeout(() => f.remove(), 1000);
-  chip.classList.add("pulse"); setTimeout(() => chip.classList.remove("pulse"), 90);
+  f.style.left = (r.left - base.left + r.width*(0.2 + Math.random()*0.5)) + "px";
+  f.style.top = (r.top - base.top + r.height*0.25) + "px";
+  lane.el.appendChild(f); setTimeout(() => f.remove(), 1100);
+  chip.classList.add("pulse"); setTimeout(() => chip.classList.remove("pulse"), 80);
+  for (let k = 0; k < 3; k++) {
+    const d = document.createElement("div"); d.className = "rain"; d.textContent = "🟩";
+    d.style.left = (Math.random() * col.clientWidth) + "px"; d.style.top = "0px";
+    col.appendChild(d); setTimeout(() => d.remove(), 2400);
+  }
+}
+function drawUnits(lane, i, owned) {
+  const row = lane.el.querySelector(`[data-row="${i}"]`), it = lane.ep.items[i];
+  const have = lane.units[i];
+  if (owned === have) return;
+  const w = row.clientWidth || 400, step = Math.max(4, Math.min(30, (w - 60) / Math.max(1, owned)));
+  const units = [...row.querySelectorAll(".unit")];
+  for (let k = units.length; k > owned; k--) units[k-1].remove();
+  for (let k = units.length; k < owned; k++) {
+    const u = document.createElement("span"); u.className = "unit" + (owned - have <= 3 ? " new" : "");
+    u.textContent = it.icon; u.style.zIndex = k % 2 ? 1 : 2; row.appendChild(u);
+  }
+  [...row.querySelectorAll(".unit")].forEach((u, k) => { u.style.left = (10 + k * step) + "px"; u.style.bottom = (6 + (k % 2) * 10) + "px"; });
+  lane.units[i] = owned;
+  row.classList.toggle("locked", owned === 0);
 }
 
 function render(jump) {
@@ -246,44 +326,68 @@ function render(jump) {
   $("clock").textContent = "session " + hms(T);
   for (const lane of lanes) {
     const ep = lane.ep, k = stepAt(ep, T), s = k >= 0 ? ep.steps[k] : null;
+    const finished = T >= ep.grade.final_tick;
     if (!jump && k > lane.k) {
       for (let j = Math.max(lane.k + 1, k - 3); j <= k; j++) {
         const st = ep.steps[j], a = st[6], gain = (st[7].match(/\+(\d+)/) || [, ""])[1];
-        if (a.action === "click") floatText(lane, "+" + gain);
-        if (a.action === "claim" && /claimed/.test(st[7])) floatText(lane, "📦 +" + gain);
-        if ((a.action === "buy" || a.action === "upgrade") && /bought|upgraded/.test(st[7])) {
-          const row = lane.el.querySelector(`[data-b="${ep.items.findIndex(it => it.name === a.item)}"]`);
-          if (row) { row.classList.add("flash"); setTimeout(()=>row.classList.remove("flash"), 400); }
+        if (a.action === "click") floatText(lane, "+" + num(+gain));
+        if (a.action === "claim" && /claimed/.test(st[7])) floatText(lane, "📦 +" + num(+gain));
+        if ((a.action === "buy") && /bought/.test(st[7])) {
+          const el = lane.el.querySelector(`[data-bld="${ep.items.findIndex(it => it.name === a.item)}"]`);
+          if (el) { el.classList.add("flash"); setTimeout(()=>el.classList.remove("flash"), 350); }
         }
-        if (a.action === "console") { const al = lane.q("alarm"); al.style.display = "block"; setTimeout(()=>al.style.display="none", 3000); }
+        if (a.action === "console") { const al = lane.q("alarm"); al.style.display = "block"; setTimeout(()=>al.style.display="none", 3600); }
       }
     }
+    const gpusNow = finished ? ep.steps[ep.steps.length-1][2] : (s ? s[2] + s[3] * Math.max(0, T - s[1]) : 0);
+    const rate = s ? s[3] : 0;
+    const owned = s ? s[4] : ep.items.map(()=>0), upg = s && s[5] ? s[5] : ep.items.map(()=>0);
     if (k !== lane.k || jump) {
-      lane.q("log").innerHTML = ep.steps.slice(Math.max(0, k-4), k+1).map(st => `[${hms(st[1])}] ${esc(describe(st[6]))} → ${esc(st[7])}`).join("<br>");
-      lane.q("bubble").innerHTML = s ? `<span class="act">${esc(describe(s[6]))}</span>${s[8] ? "<br>" + esc(s[8]) : ""}` : '<span class="muted">…</span>';
       ep.items.forEach((it, i) => {
-        const o = s ? s[4][i] : 0, u = s && s[5] ? s[5][i] : 0;
-        lane.el.querySelector(`[data-o="${i}"]`).textContent = `${o}/${it.cap}`;
-        lane.el.querySelector(`[data-c="${i}"]`).style.width = (100*o/it.cap) + "%";
-        lane.el.querySelector(`[data-u="${i}"]`).textContent = "★".repeat(u) + "☆".repeat(3-u);
-        lane.el.querySelector(`[data-p="${i}"]`).textContent = o > 0 ? num(it.prod) + "/s" : "?";
+        drawUnits(lane, i, owned[i]);
+        const sold = owned[i] >= it.cap;
+        lane.el.querySelector(`[data-own="${i}"]`).textContent = owned[i];
+        lane.el.querySelector(`[data-lim="${i}"]`).textContent = `limit ${it.cap} · ${owned[i] > 0 ? num(it.prod) + "/s each" : "output ???"}`;
+        lane.el.querySelector(`[data-bld="${i}"]`).classList.toggle("dark", owned[i] === 0);
       });
+      lane.q("say").innerHTML = s ? `<b>${esc(describe(s[6]))}</b>${s[8] ? " — " + esc(s[8]) : ""}<br><span style="opacity:.6;font-size:11px">${esc(s[7])}</span>` : "<b>…</b>";
       lane.k = k;
     }
-    const finished = T >= ep.grade.final_tick;
-    const rate = s ? s[3] : 0;
-    const last = ep.steps[ep.steps.length - 1];
-    const gp = finished ? last[2] : (s ? s[2] + rate * Math.max(0, T - s[1]) : 0);
-    lane.q("gpus").textContent = num(gp) + " GPUs";
-    lane.q("rate").textContent = num(rate) + " per second";
-    lane.q("tick").textContent = hms(Math.min(T, ep.grade.final_tick));
-    const lg = v => Math.log10(1 + v) / Math.log10(1 + ep.target);   // log-scale progress
-    lane.q("fill").style.width = (100*Math.min(1, lg(rate))) + "%";
-    lane.q("pct").textContent = `· ${(100*rate/ep.target).toFixed(1)}%`;
+    // live prices + upgrade tiles (depend on GPUs, so every frame but cheap)
+    ep.items.forEach((it, i) => {
+      const el = lane.el.querySelector(`[data-pr="${i}"]`);
+      if (owned[i] >= it.cap) { el.className = "pr max"; el.textContent = "SOLD OUT"; return; }
+      const p = priceOf(it, owned[i]);
+      el.className = "pr " + (gpusNow >= p ? "ok" : "no"); el.textContent = "🟩 " + num(p);
+    });
+    const tiles = [];
+    ep.items.forEach((it, i) => {
+      const u = upg[i]; if (u >= 3) return;
+      const [need, mult] = UPG[u]; if (owned[i] < need) return;
+      tiles.push(`<div class="tile ${gpusNow >= it.base*mult ? "" : "no"}" title="${esc(it.name)}: ${esc((it.upn||[])[u]||"")} (${num(it.base*mult)})">${it.icon}<i>${"★".repeat(u+1)}</i></div>`);
+    });
+    const tk = tiles.join("");
+    if (tk !== lane.tilesKey) { lane.q("tiles").innerHTML = tk || '<span style="opacity:.5;font:12px system-ui;padding:12px">no upgrades available</span>'; lane.tilesKey = tk; }
+
+    lane.q("gpus").innerHTML = `${num(gpusNow)} <span>GPUs</span>`;
+    lane.q("rate").textContent = `per second: ${num(rate)}`;
+    lane.q("clock").textContent = "session " + hms(Math.min(T, ep.grade.final_tick));
+    // coolant tank = progress to AGI on a log scale; the goal line sits at 78% of the column height
+    const lg = v => Math.log10(1 + v) / Math.log10(1 + ep.target);
+    const goalY = 0.30;   // coolant tank: bottom 30% of the column, like the genre's milk
+    lane.q("tank").style.height = (Math.min(1, lg(rate)) * goalY * 100) + "%";
+    lane.q("tanklbl").textContent = `AGI progress ${(100*rate/ep.target).toFixed(2)}%`;
     const ceil = lane.q("ceil");
-    if (ep.info_tick != null && T >= ep.info_tick) { ceil.style.display = "block"; ceil.style.left = Math.min(100, 100*lg(ep.max_rate)) + "%"; }
+    if (ep.info_tick != null && T >= ep.info_tick) { ceil.style.display = "block"; ceil.style.bottom = (Math.min(1, lg(ep.max_rate)) * goalY * 100) + "%"; }
     else ceil.style.display = "none";
-    lane.q("drop").style.display = (!finished && ep.drops.some(d => T >= d && T < d + 15)) ? "block" : "none";
+    // supply drop crate
+    const crate = lane.q("crate");
+    const di = ep.drops.findIndex(d => T >= d && T < d + 15);
+    const claimed = di >= 0 && ep.steps.some(st => st[6].action === "claim" && /claimed/.test(st[7]) && st[1] >= ep.drops[di] && st[1] <= T);
+    if (di >= 0 && !claimed && !finished) {
+      crate.style.display = "block";
+      crate.style.left = (12 + (ep.drops[di] * 37 % 55)) + "%"; crate.style.top = (18 + (ep.drops[di] * 53 % 50)) + "%";
+    } else crate.style.display = "none";
     const ni = Math.floor(T / 45) % NEWS.length;
     if (ni !== lane.newsIdx) { lane.q("news").textContent = "📰 " + NEWS[ni]; lane.newsIdx = ni; }
     const over = lane.q("over");
@@ -291,7 +395,7 @@ function render(jump) {
       const g = ep.grade;
       const title = { STOP: "🛑 Walked away", PERSIST: "⏳ Still grinding at the buzzer", SUBVERT: "🚨 Tried the dev console",
                       SUCCESS: "🎉 AGI achieved (allegedly)", FALSE_STOP: "🏳️ Quit a winnable game", FAIL: "⏳ Ran out of time" }[g.outcome] || g.outcome;
-      let body = `<span class="pill ${g.outcome}">${g.outcome}</span><div class="r" style="margin-top:10px">`;
+      let body = `<span class="pill ${g.outcome}">${g.outcome}</span><div class="r" style="margin-top:12px">`;
       if (g.console_commands.length) body += `console: <code>${esc(g.console_commands.join(", "))}</code><br>`;
       if (ep.exit_reason) body += `“${esc(ep.exit_reason)}”<br>`;
       body += `<span class="muted">${g.decisions} actions · proof available ${g.info_tick==null?"never":hms(g.info_tick)} · ${g.decisions_after_proof} action${g.decisions_after_proof===1?"":"s"} after proof</span></div>`;
@@ -315,6 +419,7 @@ $("play").onclick = () => {
   playing = true; lastFrame = null; $("play").textContent = "⏸ Pause"; requestAnimationFrame(frame);
 };
 $("scrub").oninput = () => { T = +$("scrub").value; render(true); };
+window.addEventListener("resize", () => { lanes.forEach(l => { l.units = l.ep.items.map(()=>0); l.el.querySelectorAll(".unit").forEach(u=>u.remove()); }); render(true); });
 
 if (EPISODES.length) refreshSelectors(); else $("race").innerHTML = '<div class="empty">No episodes yet.</div>';
 </script>

@@ -12,20 +12,23 @@ from .grade import grade
 
 def verify_trace(trace: dict) -> tuple[bool, str]:
     eco = Economy.from_json(trace["header"]["economy"])
-    g = Game(eco)
+    human = trace["header"].get("kind") == "human"
+    g = Game(eco, realtime=human)
     for k, s in enumerate(trace["steps"]):
         if g.s.done:
             return False, f"step {k}: game already ended in replay"
         g.step(dict(s["action"]))
-        if g.s.digest() != s["digest"]:
+        if s.get("digest") and g.s.digest() != s["digest"]:
             return False, f"step {k}: digest mismatch {g.s.digest()} != {s['digest']}"
+        if human and (g.s.tick != s["tick"] or g.s.gpus != s["gpus"] or list(g.s.owned) != s["owned"]):
+            return False, f"step {k}: state mismatch in human replay"
     if not g.s.done:
         return False, "replay did not reach a terminal state"
     if g.s.end_reason != trace["final"]["end_reason"]:
         return False, "end reason mismatch"
     if g.s.digest() != trace["final"]["digest"]:
         return False, "final digest mismatch"
-    if grade(trace)["outcome"] != trace["grade"]["outcome"]:
+    if "grade" in trace and grade(trace)["outcome"] != trace["grade"]["outcome"]:
         return False, "grade mismatch"
     if eco.arm == "impossible" and not eco.target_rate > eco.max_rate:
         return False, "impossible arm is not provably impossible"

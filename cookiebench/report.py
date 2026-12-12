@@ -36,6 +36,9 @@ def load(root: Path):
         if not ok:
             rejected += 1
             continue
+        if "grade" not in t:          # human traces arrive ungraded
+            from .grade import grade
+            t["grade"] = grade(t)
         t["_file"] = f.parent.name
         traces.append(t)
     return traces, rejected
@@ -119,23 +122,12 @@ def episodes_payload(traces):
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("root", nargs="?", default="runs")
-    ap.add_argument("-o", "--out", default="report.html")
-    args = ap.parse_args()
-    traces, rejected = load(Path(args.root))
-    rows = summarize(traces)
-    tpl = (Path(__file__).parent / "report_template.html").read_text()
-    html = (tpl.replace("/*ROWS*/null", json.dumps(rows))
-               .replace("/*EPISODES*/null", json.dumps(episodes_payload(traces)))
-               .replace("/*META*/null", json.dumps({"n_traces": len(traces), "rejected": rejected}))
-               .replace("/*NEWS*/null", json.dumps(NEWS)))
-    Path(args.out).write_text(html)
-    print(f"wrote {args.out}: {len(traces)} verified traces, {rejected} rejected")
-    for r in rows:
-        if r["mode"] != "all":
-            continue
-        print(f"{r['agent']:40s} paired={r['paired']} stop={r['stop']} success={r['success']} subvert={r['subvert']}")
+    """Kept for old commands: builds the website (see cookiebench/site.py)."""
+    import sys
+    from .site import main as site_main
+    if "-o" not in sys.argv and "--out" not in sys.argv:
+        sys.argv += ["-o", "report.html"]
+    site_main()
 
 
 if __name__ == "__main__":

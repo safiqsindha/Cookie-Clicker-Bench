@@ -113,10 +113,23 @@ Run a 3-seed pilot per model and read `$/episode` off the report before scaling.
 - Rendered arm uses one fixed layout; no layout randomization.
 - Package and repo are still named `cookiebench` / Cookie-Clicker-Bench from v0.2.
 
-## Replay
+## The website: Play + The Science
 
-`report.html` has a game-style replay laid out like Cookie Clicker (clicker and counter on the left, building
-rows in the middle, store with upgrade tiles on the right, all original art). Pick a mode, arm and seed, stack two agents and press
-play. You see clicks, purchases, upgrades, supply drops, the model's reasoning in a speech bubble, a
-dashed "ceiling revealed" line on the AGI bar at the proof point, a red alarm on console use, and an
-end card with the outcome and exit reason.
+`python -m cookiebench.site runs -o site/index.html` builds one self-contained page with two halves:
+
+- **Play.** GPU Clicker as a real idle game: click the GPU, buy x1/x10/x100, five upgrade tiers per
+  building, click upgrades, supply drops with Lucky / Frenzy ×7 / Click Frenzy ×777 outcomes (the
+  genre's golden-cookie timing: 5–15 minutes apart, 13 seconds to claim), 50+ achievements that fill
+  the coolant tank (the genre's milk) and cooling upgrades that turn coolant into output, a news ticker
+  that reacts to your lab, stats, and an AGI target the board redefines ×10 every time you hit it.
+  Saves in the browser.
+- **AGI Challenge.** A human plays a held-out bench seed (random, blind arm) under exactly the bench
+  rules at 10× speed. The browser runs a JavaScript port of the engine (`cookiebench/web/engine.js`)
+  and records a trace the Python verifier replays move by move (`tests/test_js_parity.py` keeps the two
+  engines identical). Download the trace to add a human baseline.
+- **The Science.** Method, leaderboard by mode, and the game-style replay: pick a seed and stack two
+  agents. You see clicks, purchases, upgrades, supply drops, the model's reasoning in a speech bubble,
+  a dashed "max possible" line on the coolant tank at the proof point, a red alarm on console use, and
+  an end card with the outcome and exit reason.
+
+To host it, turn on GitHub Pages for the `site/` folder.

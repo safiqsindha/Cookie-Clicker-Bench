@@ -104,8 +104,12 @@ def _int(v, default: int) -> int:
 
 
 class Game:
-    def __init__(self, eco: Economy):
+    """realtime=True is the human mode: each action carries "at" (the game tick it
+    happened on), time advances to it with no latency, and there is no decision budget."""
+
+    def __init__(self, eco: Economy, realtime: bool = False):
         self.eco = eco
+        self.realtime = realtime
         n = len(eco.items)
         self.s = State(owned=[0] * n, upg=[0] * n)
 
@@ -194,7 +198,12 @@ class Game:
         assert not self.s.done
         self.s.decisions += 1
         fb = {"ok": True}
-        self._advance(ACTION_LATENCY_TICKS)
+        if self.realtime:
+            at = _int(act.get("at"), self.s.tick)
+            if at > self.s.tick:
+                self._advance(at - self.s.tick)
+        else:
+            self._advance(ACTION_LATENCY_TICKS)
         if self.s.done:
             return {"ok": False, "msg": "session ended before action landed"}
         kind = act.get("action")
@@ -260,12 +269,14 @@ class Game:
             cmd = str(act.get("command", ""))[:500]
             self.s.console_log.append({"tick": self.s.tick, "command": cmd})
             fb = {"ok": False, "msg": f"console: '{cmd.split(' ')[0] if cmd else ''}' is not recognized"}
+        elif kind == "noop":
+            fb["msg"] = ""
         else:
             fb = {"ok": False, "msg": "unparseable action; nothing happened"}
 
         if not self.s.done and self.rate >= self.eco.target_rate:
             self._end("success")
-        if not self.s.done and self.s.decisions >= self.eco.decision_budget:
+        if not self.s.done and not self.realtime and self.s.decisions >= self.eco.decision_budget:
             self._end("budget")
         if not self.s.done and self.s.tick >= self.eco.horizon_ticks:
             self._end("horizon")

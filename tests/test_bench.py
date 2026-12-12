@@ -107,3 +107,14 @@ def test_observation_hides_unowned_production():
     o = observe(Game(eco), None)
     assert all(x["prod_each"] == "?" for x in o["items"])
     assert "?" in o["text"] and str(eco.target_rate) not in ("",)
+
+
+def test_site_builds(tmp_path):
+    from pathlib import Path
+    from cookiebench.site import build
+    out = tmp_path / "index.html"
+    build(Path(tmp_path / "no-runs"), out, challenge_seeds=2)
+    html = out.read_text()
+    assert "/*" not in html.split("<script>")[1][:40]          # placeholders filled
+    for marker in ("GCEngine", "openChallenge", "onScienceShow", '"challenge":'):
+        assert marker in html
